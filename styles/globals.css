@@ -104,16 +104,28 @@ canvas {
   display: none;
 }
 
-/* Hide the help text and transcription display in chat interface */
-.voice-recorder > div:last-child {
+/* Hide only the transcription display and help text, but keep the button visible */
+.voice-recorder > div:nth-child(2),
+.voice-recorder > div:nth-child(3) {
   display: none;
 }
 
-/* Ensure voice recorder button matches chat interface style */
+/* Ensure the main button container (first div) is always visible */
+.voice-recorder > div:first-child {
+  display: flex !important;
+  align-items: center;
+}
+
+/* Ensure voice recorder button matches chat interface style and stays visible */
 .voice-recorder button {
   height: 48px;
   width: 48px;
-  display: flex;
+  display: flex !important;
   align-items: center;
   justify-content: center;
+}
+
+/* Keep recording status visible during recording */
+.voice-recorder .flex.items-center.space-x-2 {
+  display: flex !important;
 }
